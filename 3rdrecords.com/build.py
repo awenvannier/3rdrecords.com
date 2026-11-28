@@ -110,7 +110,7 @@ DISTRIBUTOR = L.get("distributor", "Identity Music")
 FIRST_YEAR = min(r["date"][:4] for r in RELEASES)
 PRESS_SOURCES = []
 for n in NEWS:
-    src = n.get("source")
+    src = n.get("outlet") or n.get("source")
     if src and src not in PRESS_SOURCES:
         PRESS_SOURCES.append(src)
 PRESS_TXT = (", ".join(PRESS_SOURCES[:-1]) + " and " + PRESS_SOURCES[-1]) if len(PRESS_SOURCES) > 1 else "".join(PRESS_SOURCES)
@@ -118,8 +118,9 @@ TITLE = f"{L['name']} | Independent Record Label"
 DESC = (f"{L['name']} is an independent record label for {GENRE_TXT}, run by {RUN_BY}. "
         f"Releases since {FIRST_YEAR}, distributed worldwide through {DISTRIBUTOR}. "
         f"Latest single: “{R['title']}” by {R['artist']}".rstrip(".") + ".")
-ROSTER_TXT = (f"Releases since {FIRST_YEAR}, distributed worldwide through {DISTRIBUTOR}, "
-              f"with press coverage in {PRESS_TXT}. Run by {RUN_BY}, sound engineer and producer, from France.")
+ROSTER_TXT = (f"Releases since {FIRST_YEAR}, distributed worldwide through {DISTRIBUTOR}"
+              + (f", with press coverage in {PRESS_TXT}" if PRESS_TXT else "")
+              + f". Run by {RUN_BY}, sound engineer and producer, from France.")
 SUBMIT_REASSURANCE = ("Free, and we answer every submission within two weeks - "
                       "you keep every right on your music.")
 POOL_TXT = (f"No exclusivity: artists keep their freedom and their rights. "
@@ -739,6 +740,7 @@ html{overflow-x:clip}
 .cmp th{font:500 .9375rem/1.4 Roboto,system-ui,sans-serif;color:var(--white);width:9rem;padding-left:0}
 .cmp td{color:var(--grey)}
 .cmp .us{background:rgba(246,161,14,.07);color:var(--white);text-align:right}
+.cmp-note{margin:1.25rem 0 0;color:var(--grey);font-size:.9375rem;line-height:1.55;max-width:46rem}
 .cmp td.us b{color:var(--orange);font-weight:500}
 .noai{margin:clamp(2.5rem,5vw,4rem) auto 0;max-width:84rem;border-radius:20px;background:var(--orange);color:#15110a}
 .noai-in{padding:clamp(2.5rem,5.5vw,4rem) var(--pad);max-width:52rem}
@@ -1329,8 +1331,7 @@ def money_html():
     calc = '<div class="calc reveal">' + "".join(
         f'<div class="r{c}"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b, c in rows) + '</div>'
     cmp_rows = [("Your share after distribution fees", "30 to 50% elsewhere", "70%"),
-                ("Your rights", "often signed away", "yours"),
-                ("Exclusivity", "usually", "none"),
+                ("Exclusivity and rights", "often signed away", "yours, always"),
                 ("Visuals", "increasingly AI", "no AI, ever")]
     table = ('<table class="cmp reveal"><tbody>' + "".join(
         f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td class="us"><b>{e(c)}</b></td></tr>'
@@ -1338,7 +1339,9 @@ def money_html():
     return ('<section class="sec" id="money" aria-labelledby="money-h">'
             + section_head("The money, in full", "What it costs",
                            "Nothing up front. We only earn if you earn. Streaming platforms take their share before any of this, as they do for everyone.", "money-h")
-            + f'<div class="money">{calc}{table}</div></section>')
+            + f'<div class="money">{calc}{table}</div>'
+            + '<p class="cmp-note">The "elsewhere" column is what we have seen in deals '
+              'around us over the last ten years, not a survey.</p></section>')
 
 
 def noai_html():
@@ -1475,7 +1478,7 @@ def legal_page():
         'a listening link and a short description. We use them to listen to your track and to reply to you. '
         'Nothing is sold, shared with third parties or used for advertising.</p>'
         + '<ul class="bullets">'
-        '<li><strong>Where it is stored:</strong> a private Google Sheet and the label mailbox, both on Google Workspace. '
+        '<li><strong>Where it is stored:</strong> a private Google Sheet and the label mailbox. '
         'Only the label has access.</li>'
         f'<li><strong>How long:</strong> {months} months for submissions we do not follow up on. If we work together, '
         'the messages are kept as part of that relationship.</li>'
