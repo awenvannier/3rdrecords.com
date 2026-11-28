@@ -284,13 +284,6 @@ main,.foot{position:relative;z-index:1}
 .lm{width:1.5rem;height:1.5rem;animation:spin 12s linear infinite}
 .cta{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem 1.25rem}
 .eq{width:100%;height:4.5rem;opacity:.6}
-.ticker{overflow:hidden;border-block:1px solid rgba(254,254,254,.07);padding:.55rem 0;white-space:nowrap;background:var(--ink);opacity:.55;transition:opacity .4s}
-.ticker:hover{opacity:.9}
-.ticker div{display:inline-flex;animation:tick 60s linear infinite}
-.ticker:hover div{animation-play-state:paused}
-.ticker span{font:500 .6875rem/1 Roboto,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);padding-right:2rem;display:inline-flex;align-items:center;gap:2rem}
-.ticker span::after{content:"";width:.35rem;aspect-ratio:1;border-radius:50%;background:var(--orange);opacity:.7}
-.ticker b{font-weight:500;color:var(--soft)}
 .sec{max-width:84rem;margin:0 auto;padding:clamp(5rem,12vw,9rem) var(--pad) 0}
 .page{padding-top:clamp(7rem,14vw,10rem)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;margin-bottom:clamp(2rem,5vw,3.5rem)}
@@ -534,7 +527,6 @@ html{scroll-padding-bottom:4.75rem}
 /* 2.5.5 : cible au pouce */
 button[data-totop]{min-height:44px;display:inline-flex;align-items:center;gap:.5rem}
 /* 1.4.12 : sous espacement de texte force, le bandeau et les titres elargissaient la page */
-.ticker,.ticker>div{max-width:100%;overflow:hidden}
 .words{overflow-wrap:break-word}
 .words .w,.words .w>span{overflow-wrap:break-word}
 .title,.title.t8,.title.t10,.title.t12{white-space:normal}
@@ -564,7 +556,6 @@ button[data-totop]{min-height:44px;display:inline-flex;align-items:center;gap:.5
    une largeur de bloc comparable pour des lettres nettement plus grandes. */
 .up{font-size:.9375rem;letter-spacing:.16em}
 .nav i{font-size:.9375rem;letter-spacing:.12em}
-.ticker span{font-size:.9375rem;letter-spacing:.18em}
 .plat{font-size:.9375rem;letter-spacing:.1em}
 .lab label,.lab .lbl{font-size:.9375rem;letter-spacing:.1em}
 .subform legend i{font-size:.9375rem}
@@ -622,7 +613,6 @@ button[data-totop]{min-height:44px;display:inline-flex;align-items:center;gap:.5
 @keyframes arm{from{transform:rotate(20deg)}to{transform:rotate(24deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(1.25rem)}to{opacity:1;transform:none}}
 @keyframes wup{from{transform:translateY(110%)}to{transform:none}}
-@keyframes tick{to{transform:translateX(-50%)}}
 @keyframes slide{from{transform:translateX(0) rotate(0)}to{transform:translateX(40%) rotate(90deg)}}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes failsafe{to{opacity:1;transform:none}}
@@ -726,7 +716,8 @@ html{overflow-x:clip}
 @media (max-width:40rem){.hero .tag{white-space:normal}}
 .fan .mid a{text-decoration:none;color:var(--orange)}
 .band{max-width:84rem;margin:0 auto;padding:0 var(--pad)}
-.band ul{list-style:none;margin:0;padding:1.75rem 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;border-bottom:1px solid var(--line)}
+.band h2{font:400 clamp(2rem,4.4vw,3.4rem)/1.05 var(--d);margin:0;padding-top:1rem}
+.band ul{list-style:none;margin:0;padding:1.5rem 0 1.75rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-bottom:1px solid var(--line)}
 .band li{display:flex;align-items:baseline;gap:.75rem}
 .band b{font:400 2.5rem/.9 var(--d);color:var(--orange)}
 .band span{color:var(--soft);font-size:.9375rem;line-height:1.35}
@@ -754,7 +745,7 @@ html{overflow-x:clip}
 .noai h2{font:400 clamp(2rem,4vw,3.2rem)/1.05 var(--d);color:#15110a;margin:0 0 1rem}
 .noai p{color:rgba(21,17,10,.82);margin:0;font-size:1.0625rem;line-height:1.6;max-width:54ch}
 .noai .sign{margin-top:1.1rem;font-size:.9375rem;color:rgba(21,17,10,.66)}
-@media (max-width:60rem){.band ul{grid-template-columns:1fr 1fr;gap:1.1rem}}
+@media (max-width:60rem){.band ul{grid-template-columns:1fr;gap:1.1rem}}
 @media (max-width:60rem){.give,.money{grid-template-columns:1fr}}
 @media (min-width:60rem) and (max-width:75rem){.give{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:60rem){.fan{height:26rem}}
@@ -1035,8 +1026,6 @@ def index():
     t = e(R["title"])
     PAST = RELEASES[1:]  # the latest release already has its own section above
     n = len(PAST)
-    items = [f"<b>{t}</b> {e(R['artist'])}", "Out now", e(L["name"]), " / ".join(e(g) for g in GENRES), f"Created by {e(CB['name'])}"]
-    tick = "".join(f"<span>{i}</span>" for i in items * 2)
     slides = "".join(
         f'<li class="slide" aria-roledescription="slide" aria-label="{k} of {n}: {e(rel["title"])}">'
         f'<a class="art tilt" href="{rel_url(rel)}" tabindex="-1">{picture(rel, "", "(min-width:48rem) 34rem, 100vw", 640)}</a>'
@@ -1066,7 +1055,7 @@ def index():
         + f'<p class="cta rise d4"><a class="btn up fill magnet" href="/submit/">Send us your music {icon("right")}</a></p>'
         + f'<p class="cta-sub rise d5"><a href="#release">Hear what we put out {icon("right")}</a></p>'
         + '</div>'
-        + '<div class="ticker" aria-hidden="true"><div>' + tick * 2 + '</div></div></section>'
+        + '</section>'
         + band_html()
         # latest release
         + '<section class="sec release" id="release" aria-labelledby="release-title">'
@@ -1308,9 +1297,9 @@ def fan_html():
 def band_html():
     rows = [("70%", "of revenue stays yours"),
             (str(len(RELEASES)), f"release{'s' if len(RELEASES) != 1 else ''} on the label"),
-            ("0", "exclusivity, you keep your rights"),
-            ("2", "weeks to an answer")]
-    return ('<section class="band" aria-label="The label in figures"><ul>'
+            ("0", "exclusivity, you keep your rights")]
+    return ('<section class="band" aria-labelledby="band-h">'
+            + '<h2 id="band-h">Made by artists, for artists.</h2><ul>'
             + "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in rows)
             + '</ul></section>')
 
@@ -1339,7 +1328,7 @@ def money_html():
             ("You keep", "56 €", " tot")]
     calc = '<div class="calc reveal">' + "".join(
         f'<div class="r{c}"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b, c in rows) + '</div>'
-    cmp_rows = [("Your share", "30 to 50% elsewhere", "70%"),
+    cmp_rows = [("Your share after distribution fees", "30 to 50% elsewhere", "70%"),
                 ("Your rights", "often signed away", "yours"),
                 ("Exclusivity", "usually", "none"),
                 ("Visuals", "increasingly AI", "no AI, ever")]
@@ -1357,7 +1346,6 @@ def noai_html():
             '<h2 id="noai-h">No AI in anything we put out.</h2>'
             '<p>Every cover and every visual was made by a person. A human listens to your track, '
             'and a human answers you.</p>'
-            f'<p class="sign">{e(RUN_BY)}, over ten years in this industry, still releasing his own records.</p>'
             '</div></section>')
 
 
