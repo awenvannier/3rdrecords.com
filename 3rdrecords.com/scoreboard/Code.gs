@@ -124,7 +124,7 @@ function submit_(b) {
   if (!f.genre) bad.push('genre');
   if (!f.track) bad.push('track');
   if (!f.instagram) bad.push('instagram');
-  if (!f.profile) bad.push('profile');
+  if (str_(b.profile, 500) && !f.profile) bad.push('profile'); // optional, but must be a link when given
   if (f.about.length < 20) bad.push('about');
   if (b.rights !== true) bad.push('rights');
   if (bad.length) return out_({ ok: false, err: 'invalid', fields: bad });
@@ -161,7 +161,7 @@ function submit_(b) {
         'Genre: ' + f.genre,
         'Listen: ' + f.track,
         'Instagram: ' + f.instagram,
-        'Streaming profile: ' + f.profile,
+        'Streaming profile: ' + (f.profile || 'not provided'),
         '',
         f.about,
         '',

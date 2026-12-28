@@ -1355,7 +1355,7 @@ def noai_html():
 def submit_cta(kick="Demo submissions"):
     return ('<section class="sec cta-band reveal" aria-labelledby="cta-h">'
             f'<div><p class="kick up">{e(kick)}</p><h2 class="words" id="cta-h">{words("Send us your music")}</h2></div>'
-            f'<div class="cta-side"><p>Made something you think fits {e(L["name"])}? Share a link, your profiles and a few words about the track. '
+            f'<div class="cta-side"><p>Made something you think fits {e(L["name"])}? Share a link, your Instagram and a few words about the track. '
             f'{e(SUBMIT_REASSURANCE)}</p>'
             f'<a class="btn up fill magnet" href="/submit/">Submit a track {icon("right")}</a></div></section>')
 
@@ -1379,13 +1379,13 @@ def submit_page():
     api = S.get("submit_api", "")
     title = f"Submit your music | {L['name']}"
     desc = (f"Send your music to {L['name']}, the independent record label created by {CB['name']}: "
-            "share a listening link, your Instagram, a streaming profile and a few words about the track.")
+            "share a listening link, your Instagram and a few words about the track.")
     crumbs = [(L["name"], "/"), ("Submit", path)]
     req = ' required'
     steps = (
         '<ol class="stagger">'
         '<li><b>01</b><strong>Your music</strong><span>A link we can listen to and its genre. Private SoundCloud, Dropbox or Google Drive links work.</span></li>'
-        '<li><b>02</b><strong>About you</strong><span>Your artist name, an e-mail to reply to, your Instagram and one streaming profile.</span></li>'
+        '<li><b>02</b><strong>About you</strong><span>Your artist name, an e-mail to reply to, your Instagram and, if you have one, a streaming profile.</span></li>'
         '<li><b>03</b><strong>The story</strong><span>A few lines about the track: the vibe, who made it, where it is headed.</span></li>'
         '</ol>')
     form = (
@@ -1404,8 +1404,8 @@ def submit_page():
         + field("email", "E-mail", "email", "", "you@example.com", req + ' maxlength="120" autocomplete="email" inputmode="email"')
         + '</div><div class="two">'
         + field("instagram", "Instagram", "text", "", "@yourname", req + ' maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false"')
-        + field("profile", "Streaming profile", "url", "Spotify, Apple Music, SoundCloud, Deezer…",
-                "https://open.spotify.com/artist/…", req + ' maxlength="500" inputmode="url" autocomplete="off"', plat=True)
+        + field("profile", "Streaming profile (optional)", "url", "Nothing out yet? Leave this empty.",
+                "https://open.spotify.com/artist/…", ' maxlength="500" inputmode="url" autocomplete="off"', plat=True)
         + '</div></fieldset>'
         '<fieldset><legend><i>03</i> The story</legend>'
         + field("about", "Description", "textarea", '<span class="count-c" aria-live="off">0 / 1500</span>',
@@ -1474,7 +1474,7 @@ def legal_page():
         # ---- privacy
         + '<section class="sec prose reveal" aria-labelledby="priv-h">'
         + '<p class="kick up">Privacy</p><h2 id="priv-h">Your details</h2>'
-        + '<p>The submission form asks for your artist name, e-mail address, Instagram handle, a streaming profile, '
+        + '<p>The submission form asks for your artist name, e-mail address, Instagram handle, a streaming profile (optional), '
         'a listening link and a short description. We use them to listen to your track and to reply to you. '
         'Nothing is sold, shared with third parties or used for advertising.</p>'
         + '<ul class="bullets">'

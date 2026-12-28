@@ -364,7 +364,7 @@
       artist: 'Add your artist name.',
       email: 'Add a valid e-mail address so we can reply.',
       instagram: 'Add your Instagram handle, like @yourname.',
-      profile: 'Add a link to one of your streaming profiles, starting with https://',
+      profile: 'Use a full link starting with https://, or leave this empty.',
       about: 'Tell us a bit more (at least 20 characters).',
       rights: 'Please confirm you own or control the rights.',
     };
@@ -379,6 +379,7 @@
       if (!el.checkValidity()) return false;
       if (name === 'instagram') return /^[A-Za-z0-9._]{1,30}$/.test(handle(el.value));
       if (name === 'about') return el.value.trim().length >= 20;
+      if (el.type === 'url' && !el.required && !el.value.trim()) return true;
       if (el.type === 'url') return /^https?:\/\/[^\s/$.?#][^\s]*\.[^\s]{2,}/i.test(el.value.trim());
       return true;
     };

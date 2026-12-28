@@ -25,7 +25,7 @@ Les pochettes et les photos d'artistes sont servies par le site, jamais par Appl
 
 - Le formulaire envoie les données au script Google Apps Script « 3rd Records Duck Scoreboard » (compte awen.vannier@gmail.com), le même que le scoreboard du jeu. URL dans `site.json` → `submit_api`.
 - Chaque envoi ajoute une ligne dans la Google Sheet « 3rd Records Submissions » (onglet `submissions`) et envoie un e-mail à contact@3rdrecords.com (répondre au mail répond directement à l'artiste).
-- Champs : titre, genre (Pop, Bedroom pop, Lofi, Hip-hop, Other), lien d'écoute, nom d'artiste, e-mail, Instagram, profil streaming, description, case droits.
+- Champs : titre, genre (Pop, Bedroom pop, Lofi, Hip-hop, Other), lien d'écoute, nom d'artiste, e-mail, Instagram, profil streaming (facultatif), description, case droits.
 - Anti-spam : champ piège invisible, envoi refusé avant 4 s, 3 envois max par e-mail sur 6 h, 60 envois max par heure.
 - Code du script : `scoreboard/Code.gs`. Après modification : Déployer → Gérer les déploiements → modifier → Nouvelle version.
 
