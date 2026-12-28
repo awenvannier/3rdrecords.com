@@ -304,7 +304,9 @@
     if (emb) { emb.replaceWith(frame(emb.dataset.embed, emb.dataset.title)); return; }
     const pd = ev.target.closest('[data-dock]');
     if (pd && dock) {
-      if (dock.hidden) {
+      const same = pd.getAttribute('aria-expanded') === 'true';
+      $$('[data-dock]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (dock.hidden || !same) {
         $('.dock-f', dock).replaceChildren(frame(pd.dataset.dock, pd.dataset.title));
         dock.hidden = false;
         pd.setAttribute('aria-expanded', 'true');

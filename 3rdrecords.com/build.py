@@ -441,7 +441,6 @@ main,.foot{position:relative;z-index:1}
 .bar .pp .ico{width:.95rem;height:.95rem}
 .bar .pp:hover{transform:scale(1.1)}
 .bar b{font-weight:500;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
-.bar b::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--orange);animation:pulse 2s ease-in-out infinite}
 .bar i{font-style:normal;color:var(--grey);display:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar i a{text-decoration:none}.bar i a:hover{color:var(--white)}
 .bar span{margin-left:auto;display:flex;gap:1.25rem}
@@ -765,6 +764,31 @@ html{overflow-x:clip}
 .fan .c11{transform:translate(calc(-50% + 312px),calc(-50% + 70px)) rotate(9deg);z-index:2}
 .fan .c12{transform:translate(calc(-50% + 402px),calc(-50% + -32px)) rotate(14deg);z-index:1}
 @media (max-width:60rem){.fan .c1{transform:translate(calc(-50% + -205px),calc(-50% + -28px)) rotate(-15deg)}.fan .c2{transform:translate(calc(-50% + -158px),calc(-50% + 56px)) rotate(-10deg)}.fan .c3{transform:translate(calc(-50% + -152px),calc(-50% + -92px)) rotate(-12deg)}.fan .c4{transform:translate(calc(-50% + -100px),calc(-50% + -4px)) rotate(-7deg)}.fan .c5{transform:translate(calc(-50% + -94px),calc(-50% + 74px)) rotate(-5deg)}.fan .c6{transform:translate(calc(-50% + -38px),calc(-50% + -104px)) rotate(-3deg)}.fan .c7{transform:translate(calc(-50% + 36px),calc(-50% + -100px)) rotate(3deg)}.fan .c8{transform:translate(calc(-50% + 96px),calc(-50% + -6px)) rotate(7deg)}.fan .c9{transform:translate(calc(-50% + 90px),calc(-50% + 76px)) rotate(5deg)}.fan .c10{transform:translate(calc(-50% + 152px),calc(-50% + -88px)) rotate(11deg)}.fan .c11{transform:translate(calc(-50% + 158px),calc(-50% + 52px)) rotate(9deg)}.fan .c12{transform:translate(calc(-50% + 205px),calc(-50% + -24px)) rotate(14deg)}}
+/* ---- Visite du 28/12/2026 ---- */
+/* .sec, plus haut, ecrasait le retrait des pages interieures : le fil d'Ariane passait sous le logo */
+.page{padding-top:clamp(6rem,12vw,8rem)}
+.artist .info{padding-top:5rem;background:linear-gradient(to top,rgba(21,21,20,.96) 45%,rgba(21,21,20,0))}
+.slogan{position:relative;z-index:11;margin:0;font:400 clamp(2rem,4.4vw,3.4rem)/1.05 var(--d);text-align:center;text-wrap:balance}
+.hero .tag{max-width:none}.hero .tag span{white-space:nowrap}
+.fan figure a{display:block;height:100%}
+.plays{display:grid;gap:1.25rem}
+.plays li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.25rem;align-items:center}
+.plays h3{font-size:clamp(1.75rem,3.2vw,2.75rem)}
+.plays h3 a{text-decoration:none}.plays h3 a:hover{color:var(--orange)}
+.plays .by{margin:.4rem 0 1rem;font-size:1.125rem}
+.also .head h2,#press .head h2{font-size:clamp(2.25rem,5vw,3.75rem)}
+.artist .role{display:block;margin:0;font:inherit;color:var(--soft)}
+.big-mail{font-size:clamp(1.25rem,7vw,6rem)}
+.subintro .head{display:block;margin-bottom:1rem}
+.subintro .head h1{font-size:clamp(3.25rem,10vw,6rem);margin-bottom:1rem}
+.subintro>p{margin:.5rem 0 0;color:var(--soft)}
+.subgrid{gap:clamp(2rem,6vw,6rem)}
+#offer .head h2,#money .head h2{font-size:clamp(2.5rem,6vw,4.5rem)}
+@media (max-width:40rem){.bar b{display:none}.bar i{display:block;color:var(--white)}}
+@media (max-width:30rem){.foot-grid>div:last-child{grid-column:1/-1}}
+@media (max-width:60rem){.hero .fan{height:21rem}.hero .tag{letter-spacing:.03em}}
+@media (min-width:48rem){.plays{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}}
+@media (min-width:60rem){.roster.four{grid-template-columns:repeat(4,minmax(0,1fr))}.roster.four h3{font-size:min(3rem,15cqi)}.subintro{position:sticky;top:6rem}}
 """.strip()
 CSS = "".join(line.strip() for line in CSS.splitlines())
 CSS_HASH = base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
@@ -905,8 +929,8 @@ def head(title, desc, canonical=True, robots="index,follow,max-image-preview:lar
 def top(cur=None):
     cur_attr = ' aria-current="page"'
     links = "".join(
-        f'<a href="{u}"{cur_attr if key == cur else ""}><i>{k:02d}</i>{n}</a>'
-        for k, (n, u, key) in enumerate(NAV, 1))
+        f'<a href="{u}"{cur_attr if key == cur else ""}>{n}</a>'
+        for n, u, key in NAV)
     return (f'<header class="top"><a class="brand" href="/" aria-label="{e(L["name"])} home">{circle(C["orange"], ref=True)}'
             f'<span class="up">{e(L["name"])}</span></a>'
             f'<nav class="nav up" id="nav" aria-label="Main">{links}</nav>'
@@ -923,7 +947,7 @@ def footer(cta=True):
             f'<li><a href="/portfolio/leadmajor/">{e(CB["name"])} portfolio</a></li>')
     return (
         '<footer class="foot">'
-        + ('<div class="foot-cta reveal"><div><p class="kick up">Get in touch</p><h2>Contact</h2></div>'
+        + ('<div class="foot-cta reveal"><div><h2>Contact</h2></div>'
            f'<div class="mailbox"><a class="big-mail" href="mailto:{L["contact"]}">{L["contact"]}</a>'
            f'<button class="btn up magnet" type="button" data-copy="{L["contact"]}"><span>Copy</span></button></div></div>' if cta else "")
         + '<div class="foot-grid">'
@@ -944,7 +968,7 @@ def bar():
     emb = spotify_embed(R)
     pp = (f'<button class="pp" type="button" data-dock="{e(emb)}" data-title="{t} by {e(R["artist"])} on Spotify" '
           f'aria-expanded="false" aria-controls="dock" aria-label="Play {t} by {e(R["artist"])}">{icon("play")}</button>') if emb else ""
-    return (f'<aside class="bar up" aria-label="Latest release">{pp}<b>Out now</b>'
+    return (f'<aside class="bar up" aria-label="Latest release">{pp}<b>Listen</b>'
             f'<i><a href="{rel_url(R)}">{e(R["artist"])} - {t}</a></i><span>{links}</span></aside>'
             + ('<div class="dock" id="dock" hidden><button type="button" data-undock aria-label="Close player">'
                + icon("x") + '</button><div class="dock-f"></div></div>' if emb else ""))
@@ -954,7 +978,7 @@ def shell(title, desc, path, main, graph, cur=None, cta=True, **meta):
     return (head(title, desc, path=path, **meta) + ldjson(graph) + '</head><body>'
             + SYMBOLS + '<a class="skip up" href="#main">Skip to content</a>'
             + '<div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>'
-            + top(cur) + f'<main id="main">{main}</main>' + footer(cta) + bar() + '</body></html>\n')
+            + top(cur) + f'<main id="main">{main}</main>' + footer(cta) + (bar() if cur != "submit" else "") + '</body></html>\n')
 
 
 def listen_list(rel):
@@ -991,6 +1015,15 @@ def release_card(rel, h="h3", sizes="(min-width:60rem) 20rem, (min-width:40rem) 
             f'<time datetime="{rel["date"]}">{year_of(rel)}</time></p></a></li>')
 
 
+def play_card(rel):
+    """Release with its own play button: the player opens in the dock, the title leads to the release page."""
+    t, emb = e(rel["title"]), spotify_embed(rel)
+    play = (f'<button class="pp" type="button" data-dock="{e(emb)}" data-title="{t} by {e(rel["artist"])} on Spotify" '
+            f'aria-expanded="false" aria-controls="dock" aria-label="Play {t} by {e(rel["artist"])}">{icon("play")}</button>') if emb else ""
+    return (f'<li><a class="art" href="{rel_url(rel)}" tabindex="-1" aria-hidden="true">{picture(rel, "", "(min-width:60rem) 16rem, 40vw", 640)}</a>'
+            f'<div><h3><a href="{rel_url(rel)}">{t}</a></h3><p class="by">{by_links(rel)}</p>{play}</div></li>')
+
+
 def artist_card(a, h="h3"):
     img = (f'<img{CENTER if a.get("position") == "50% 50%" else ""} src="{e(a["image"])}" width="800" height="1000" '
            f'alt="{e(a["alt"])}" loading="lazy" decoding="async">')
@@ -1000,7 +1033,7 @@ def artist_card(a, h="h3"):
     extra = f'{n} release{"s" if n != 1 else ""}' if n else ""
     return (f'<li><a class="artist" href="{artist_url(a)}"><div class="art tilt">{img}{vid}'
             f'<span class="go">{icon("right")}</span>'
-            f'<div class="info"><{h}{LONG if len(a["name"]) > 6 else ""}>{e(a["name"])}</{h}><p class="up"><span class="role">{e(a["role"])}{" · " if extra else ""}</span><span class="n">{extra}</span></p></div></div></a></li>')
+            f'<div class="info"><{h}{LONG if len(a["name"]) > 6 else ""}>{e(a["name"])}</{h}><p class="up"><span class="role">{e(a["role"])}</span><span class="n">{extra}</span></p></div></div></a></li>')
 
 
 def news_list(items, h="h3"):
@@ -1014,10 +1047,10 @@ def news_list(items, h="h3"):
     return f'<ul class="news stagger">{"".join(one(n) for n in items)}</ul>'
 
 
-def section_head(kick, title, text="", hid=None, level="h2", extra=""):
+def section_head(title, text="", hid=None, level="h2", extra=""):
     cls = "words" if level == "h2" else "words load"
     idattr = f' id="{hid}"' if hid else ""
-    return (f'<div class="head"><div><p class="kick up">{e(kick)}</p>'
+    return (f'<div class="head"><div>'
             f'<{level} class="{cls}"{idattr}>{words(title)}</{level}></div>'
             + (f'<p>{text}</p>' if text else "") + extra + '</div>')
 
@@ -1034,7 +1067,7 @@ def index():
         f'<div><p class="up mute">{k:02d} · {e(rel["type"])} · <time datetime="{rel["date"]}">{fmt_date(rel["date"])}</time></p>'
         f'<h3><a href="{rel_url(rel)}">{e(rel["title"])}</a></h3><p class="by">{by_links(rel)}</p>'
         f'<p class="pills-note up mute">{len(rel["links"])} platforms</p>'
-        f'<a class="btn up magnet" href="{rel_url(rel)}">Release page {icon("right")}</a></div></li>'
+        f'<a class="btn up magnet" href="{rel_url(rel)}">Release page</a></div></li>'
         for k, rel in enumerate(PAST, 1))
     on = ' class="on"'
     backdrop = "".join(f'<img src="{e(rel["image"]["jpg"]["640"])}" alt="" loading="lazy" decoding="async"{on if k == 0 else ""}>'
@@ -1053,30 +1086,36 @@ def index():
         + '<section class="hero" aria-labelledby="name"><div class="hero-in">'
         + f'<h1 id="name" class="sr">{e(L["name"])}</h1>'
         + fan_html()
-        + f'<p class="tag up rise d3">{" · ".join(e(g) for g in GENRES)}</p>'
-        + f'<p class="cta rise d4"><a class="btn up fill magnet" href="/submit/">Send us your music {icon("right")}</a></p>'
-        + f'<p class="cta-sub rise d5"><a href="#release">Hear what we put out {icon("right")}</a></p>'
+        + '<p class="slogan rise d3">Made by artists, for artists.</p>'
+        + f'<p class="tag up rise d3">{" · ".join(f"<span>{e(g)}</span>" for g in GENRES)}</p>'
+        + '<p class="cta rise d4"><a class="btn up fill magnet" href="#release">Listen to our releases</a></p>'
+        + '<p class="cta-sub rise d5"><a href="/submit/">Send us your music</a></p>'
         + '</div>'
         + '</section>'
-        + band_html()
         # latest release
         + '<section class="sec release" id="release" aria-labelledby="release-title">'
         + f'<div class="sleeve reveal"><div class="rec" aria-hidden="true">{circle(C["orange"], ref=True)}</div>'
         + picture(R, "cover", "(min-width:60rem) 42rem, calc(100vw - 2rem)") + '</div><div class="reveal relinfo">'
-        + f'<p class="kick up">Latest release · New {e(R["type"].lower())}</p>'
+        + f'<p class="kick up">Latest release</p>'
         + f'<h2 class="title words{fit_cls(R["title"])}" id="release-title"><a href="{rel_url(R)}">{words(R["title"])}</a></h2>'
         + f'<p class="by">{by_links(R)}</p>'
         + f'<p class="meta up">{e(R["type"])} · <time datetime="{R["date"]}">{fmt_date(R["date"])}</time> · {e(L["name"])}</p>'
         + listen_list(R) + player(R)
-        + f'<p class="more"><a class="btn up magnet" href="{rel_url(R)}">Release page {icon("right")}</a></p>'
+        + f'<p class="more"><a class="btn up magnet" href="{rel_url(R)}">Release page</a></p>'
         + '</div></section>'
+        # the rest of the catalogue, playable without leaving the page
+        + (f'<section class="sec also" aria-labelledby="also-h">{section_head("More releases", "", "also-h")}'
+           f'<ul class="plays stagger">{"".join(play_card(r) for r in RELEASES[1:5])}</ul></section>' if len(RELEASES) > 1 else "")
         # artists
         + '<section class="sec" id="artists" aria-labelledby="artists-h">'
-        + section_head("Artist pool", "Artists", e(POOL_TXT), "artists-h")
-        + f'<ul class="roster stagger">{"".join(artist_card(a) for a in ARTISTS[:4])}</ul>'
-        + f'<p class="more"><a class="btn up magnet" href="/artists/">All artists {icon("right")}</a></p></section>'
-        # ce que recoit l'artiste, l'argent, l'engagement sans IA, puis l'appel a envoyer
-        + give_html() + money_html() + noai_html() + submit_cta()
+        + section_head("Artists", e(POOL_TXT), "artists-h")
+        + f'<ul class="roster four stagger">{"".join(artist_card(a) for a in ARTISTS[:4])}</ul>'
+        + f'<p class="more"><a class="btn up magnet" href="/artists/">All artists</a></p></section>'
+        # la presse, l'engagement sans IA, puis l'appel a envoyer.
+        # L'offre et le partage de l'argent sont sur /submit/ : ils ne concernent que l'artiste qui propose un morceau.
+        + '<section class="sec" id="press" aria-labelledby="press-h">' + section_head("In the press", "", "press-h")
+        + news_list(NEWS[:2]) + '<p class="more"><a class="btn up magnet" href="/news/">All press</a></p></section>'
+        + noai_html() + submit_cta()
     )
     return shell(TITLE, DESC, "/", main, json.loads(jsonld())["@graph"])
 
@@ -1100,7 +1139,7 @@ def catalog_page():
     items = "".join(release_card(r, "h2") for r in RELEASES)
     crumbs = [(L["name"], "/"), ("Catalog", path)]
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-            + section_head("Discography", "Catalog",
+            + section_head("Catalog",
                            f"{len(RELEASES)} releases from {e(L['name'])}, newest first. Pick a release to listen on your platform.", "page-h", level="h1")
             + chips + f'<ul class="grid stagger">{items}</ul></section>')
     graph = [page_ld(path, title, desc, "CollectionPage", about={"@id": f"{D}/#label"}, breadcrumb=crumbs_ld(crumbs),
@@ -1148,8 +1187,8 @@ def release_page(rel):
         + (f' UPC {e(rel["upc"])}.' if rel.get("upc") else "") + '</p>'
         + '</div></section>'
         + pager
-        + (f'<section class="sec" aria-labelledby="press-h">{section_head("In the press", "Press", "", "press-h")}{news_list(press)}</section>' if press else "")
-        + (f'<section class="sec" aria-labelledby="more-h">{section_head("Catalog", "More releases", "", "more-h")}'
+        + (f'<section class="sec" aria-labelledby="press-h">{section_head("Press", "", "press-h")}{news_list(press)}</section>' if press else "")
+        + (f'<section class="sec" aria-labelledby="more-h">{section_head("More releases", "", "more-h")}'
            f'<ul class="grid stagger">{"".join(release_card(r) for r in others)}</ul></section>' if others else "")
     )
     return shell(title, desc, path, main, graph, cur="release" if rel is R else "catalog",
@@ -1164,7 +1203,7 @@ def artists_page():
     desc = f"Artists who have taken part in {L['name']} projects: {NAMES}. Profiles, releases and official links."
     crumbs = [(L["name"], "/"), ("Artists", path)]
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-            + section_head("Artist pool", "Artists", f"{len(ARTISTS)} artists have taken part in {e(L['name'])} projects. They are not exclusively signed to the label. Open a profile for releases, press and official links.", "page-h", level="h1")
+            + section_head("Artists", f"{len(ARTISTS)} artists have taken part in {e(L['name'])} projects. They are not exclusively signed to the label. Open a profile for releases, press and official links.", "page-h", level="h1")
             + f'<ul class="roster stagger">{"".join(artist_card(a, "h2") for a in ARTISTS)}</ul></section>')
     graph = [page_ld(path, title, desc, "CollectionPage", about={"@id": f"{D}/#label"}, breadcrumb=crumbs_ld(crumbs),
                      mainEntity={"@type": "ItemList", "numberOfItems": len(ARTISTS), "itemListElement": [
@@ -1212,10 +1251,10 @@ def artist_page(a):
         + (f'<p class="meta up">{len(rels)} release{"s" if len(rels) != 1 else ""} on {e(L["name"])}'
            + (f' · {len(press)} press article{"s" if len(press) != 1 else ""}' if press else "") + '</p>' if rels else '<div class="meta"></div>')
         + f'<ul class="listen" aria-label="{e(a["name"])} links">{lis}</ul></div></section>'
-        + (f'<section class="sec" aria-labelledby="rel-h">{section_head("Discography", "Releases", on_label, "rel-h")}'
+        + (f'<section class="sec" aria-labelledby="rel-h">{section_head("Releases", on_label, "rel-h")}'
            f'<ul class="grid stagger">{"".join(release_card(r) for r in rels)}</ul></section>' if rels else "")
-        + (f'<section class="sec" aria-labelledby="press-h">{section_head("In the press", "Press", "", "press-h")}{news_list(press)}</section>' if press else "")
-        + (f'<section class="sec" aria-labelledby="oth-h">{section_head("Artist pool", "More artists", e(POOL_TXT), "oth-h")}'
+        + (f'<section class="sec" aria-labelledby="press-h">{section_head("Press", "", "press-h")}{news_list(press)}</section>' if press else "")
+        + (f'<section class="sec" aria-labelledby="oth-h">{section_head("More artists", e(POOL_TXT), "oth-h")}'
            f'<ul class="roster stagger">{"".join(artist_card(x) for x in others)}</ul></section>' if others else "")
     )
     person = clean({"@type": "MusicGroup", "@id": a["id"], "name": a["name"], "url": a["url"], "description": a["role"],
@@ -1244,7 +1283,7 @@ def news_page():
         items.append({"@type": "ListItem", "position": i, "item": art})
     crumbs = [(L["name"], "/"), ("News", path)]
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-            + section_head("In the press", "News", f"Press coverage, reviews and features about {e(L['name'])} artists. Links open the original articles.", "page-h", level="h1")
+            + section_head("News", f"Press coverage, reviews and features about {e(L['name'])} artists. Links open the original articles.", "page-h", level="h1")
             + news_list(NEWS, "h2") + '</section>')
     graph = [page_ld(path, title, desc, "CollectionPage", about={"@id": f"{D}/#label"}, breadcrumb=crumbs_ld(crumbs),
                      mainEntity={"@type": "ItemList", "itemListElement": items}), LABEL_REF]
@@ -1258,13 +1297,13 @@ def contact_page():
     crumbs = [(L["name"], "/"), ("Contact", path)]
     links = "".join(f'<li><a href="{e(u)}">{link_name(u)} {icon("out")}</a></li>' for u in L["sameAs"])
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-            + section_head("Get in touch", "Contact", f"Press, partnerships or questions about {e(L['name'])} and its artists: write to us.", "page-h", level="h1")
+            + section_head("Contact", f"Press, partnerships or questions about {e(L['name'])} and its artists: write to us.", "page-h", level="h1")
             + f'<div class="mailbox reveal"><a class="big-mail" href="mailto:{L["contact"]}">{L["contact"]}</a>'
             + f'<button class="btn up magnet" type="button" data-copy="{L["contact"]}"><span>Copy address</span></button></div></section>'
             + f'<section class="sec about reveal" aria-labelledby="about-h"><div><p class="kick up">The label</p><h2 id="about-h" class="sr">About {e(L["name"])}</h2>'
             + f'<p>{e(L["intro"])} {e(ROSTER_TXT)}</p></div><div class="seal" aria-hidden="true">{circle(C["choco"], ref=True)}</div></section>'
-            + submit_cta("Artists")
-            + f'<section class="sec" aria-labelledby="else-h">{section_head("Elsewhere", "Follow", "", "else-h")}<ul class="links-big stagger">{links}</ul></section>')
+            + submit_cta()
+            + f'<section class="sec" aria-labelledby="else-h">{section_head("Follow", "", "else-h")}<ul class="links-big stagger">{links}</ul></section>')
     graph = [page_ld(path, title, desc, "ContactPage", about={"@id": f"{D}/#label"}, breadcrumb=crumbs_ld(crumbs)),
              dict(LABEL_REF, email=L["contact"], contactPoint={"@type": "ContactPoint", "email": L["contact"], "contactType": "customer support"})]
     return shell(title, desc, path, main, graph, cur="contact", cta=False)
@@ -1275,9 +1314,9 @@ def fan_images():
     pool = []
     for r in RELEASES:
         im = r["image"]
-        pool.append((im["webp"]["640"] if im.get("webp") else im["jpg"]["640"], ""))
+        pool.append((im["webp"]["640"] if im.get("webp") else im["jpg"]["640"], rel_url(r)))
     for a in ARTISTS:
-        pool.append((a["image"], ""))
+        pool.append((a["image"], artist_url(a)))
     out = []
     k = 0
     while len(out) < 12 and pool:
@@ -1288,22 +1327,12 @@ def fan_images():
 
 def fan_html():
     figs = "".join(
-        f'<figure class="c{k}"><img src="{e(src)}" alt="" width="640" height="640" decoding="async"></figure>'
-        for k, (src, _) in enumerate(fan_images(), 1))
+        f'<figure class="c{k}" aria-hidden="true"><a href="{url}" tabindex="-1"><img src="{e(src)}" alt="" width="640" height="640" decoding="async"></a></figure>'
+        for k, (src, url) in enumerate(fan_images(), 1))
     return ('<div class="fan">' + figs
             + '<figure class="mid">'
             + lockup("lockup", C["orange"], C["white"], link="/duck/")
             + '</figure></div>')
-
-
-def band_html():
-    rows = [("70%", "yours after distribution fees"),
-            (str(len(RELEASES)), f"release{'s' if len(RELEASES) != 1 else ''} on the label"),
-            ("0", "exclusivity, you keep your rights")]
-    return ('<section class="band" aria-labelledby="band-h">'
-            + '<h2 id="band-h">Made by artists, for artists.</h2><ul>'
-            + "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in rows)
-            + '</ul></section>')
 
 
 GIVE = [("Worldwide distribution", f"Through {DISTRIBUTOR}. We name our distributor so you can check it."),
@@ -1316,7 +1345,7 @@ GIVE = [("Worldwide distribution", f"Through {DISTRIBUTOR}. We name our distribu
 
 def give_html():
     return ('<section class="sec" id="offer" aria-labelledby="offer-h">'
-            + section_head("What you get", "Six things, all ours to deliver",
+            + section_head("What you get",
                            "Nothing here depends on an algorithm being kind to you.", "offer-h")
             + '<ul class="give reveal">'
             + "".join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in GIVE)
@@ -1337,7 +1366,7 @@ def money_html():
         f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td class="us"><b>{e(c)}</b></td></tr>'
         for a, b, c in cmp_rows) + '</tbody></table>')
     return ('<section class="sec" id="money" aria-labelledby="money-h">'
-            + section_head("The money, in full", "What it costs",
+            + section_head("What it costs",
                            "Nothing up front. We only earn if you earn. Streaming platforms take their share before any of this, as they do for everyone.", "money-h")
             + f'<div class="money">{calc}{table}</div>'
             + '<p class="cmp-note">The "elsewhere" column is what we have seen in deals '
@@ -1352,12 +1381,12 @@ def noai_html():
             '</div></section>')
 
 
-def submit_cta(kick="Demo submissions"):
+def submit_cta():
     return ('<section class="sec cta-band reveal" aria-labelledby="cta-h">'
-            f'<div><p class="kick up">{e(kick)}</p><h2 class="words" id="cta-h">{words("Send us your music")}</h2></div>'
+            f'<div><h2 class="words" id="cta-h">{words("Send us your music")}</h2></div>'
             f'<div class="cta-side"><p>Made something you think fits {e(L["name"])}? Share a link, your Instagram and a few words about the track. '
-            f'{e(SUBMIT_REASSURANCE)}</p>'
-            f'<a class="btn up fill magnet" href="/submit/">Submit a track {icon("right")}</a></div></section>')
+            f'{e(SUBMIT_REASSURANCE)} What you get and how the money is shared is explained on the same page.</p>'
+            f'<a class="btn up fill magnet" href="/submit/">Submit a track</a></div></section>')
 
 
 def field(name, label, kind="text", hint="", placeholder="", extra="", plat=False):
@@ -1382,15 +1411,9 @@ def submit_page():
             "share a listening link, your Instagram and a few words about the track.")
     crumbs = [(L["name"], "/"), ("Submit", path)]
     req = ' required'
-    steps = (
-        '<ol class="stagger">'
-        '<li><b>01</b><strong>Your music</strong><span>A link we can listen to and its genre. Private SoundCloud, Dropbox or Google Drive links work.</span></li>'
-        '<li><b>02</b><strong>About you</strong><span>Your artist name, an e-mail to reply to, your Instagram and, if you have one, a streaming profile.</span></li>'
-        '<li><b>03</b><strong>The story</strong><span>A few lines about the track: the vibe, who made it, where it is headed.</span></li>'
-        '</ol>')
     form = (
         f'<form class="subform reveal" id="subform" data-api="{e(api)}" novalidate aria-labelledby="page-h">'
-        '<fieldset><legend><i>01</i> Your music</legend>'
+        '<fieldset><legend>Your music</legend>'
         + field("title", "Track title", extra=req + ' maxlength="120" autocomplete="off"')
         + ('<div class="field genre-wrap"><div class="lab"><span class="lbl" id="f-genre-l">Genre</span></div>'
            '<div class="genres" role="radiogroup" aria-labelledby="f-genre-l" aria-describedby="f-genre-e">'
@@ -1399,7 +1422,7 @@ def submit_page():
         + field("track", "Listening link", "url", "Make sure the link opens without an account or password.",
                 "https://soundcloud.com/…", req + ' maxlength="500" inputmode="url" autocomplete="off"', plat=True)
         + '</fieldset>'
-        '<fieldset><legend><i>02</i> About you</legend><div class="two">'
+        '<fieldset><legend>About you</legend><div class="two">'
         + field("artist", "Artist name", extra=req + ' maxlength="80" autocomplete="nickname"')
         + field("email", "E-mail", "email", "", "you@example.com", req + ' maxlength="120" autocomplete="email" inputmode="email"')
         + '</div><div class="two">'
@@ -1407,7 +1430,7 @@ def submit_page():
         + field("profile", "Streaming profile (optional)", "url", "Nothing out yet? Leave this empty.",
                 "https://open.spotify.com/artist/…", ' maxlength="500" inputmode="url" autocomplete="off"', plat=True)
         + '</div></fieldset>'
-        '<fieldset><legend><i>03</i> The story</legend>'
+        '<fieldset><legend>The story</legend>'
         + field("about", "Description", "textarea", '<span class="count-c" aria-live="off">0 / 1500</span>',
                 "Tell us about the track and about you.", req + ' minlength="20" maxlength="1500" rows="6"')
         + '<div class="check-wrap"><label class="check"><input type="checkbox" name="rights" required aria-describedby="f-rights-e">'
@@ -1416,7 +1439,7 @@ def submit_page():
         '<div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>'
         f'<p class="privacy">Your details are only used by {e(L["name"])} to listen to your submission and reply to you. '
         f'Your track stays yours: nothing is used without your written agreement. <a href="/legal/">Submissions &amp; privacy</a>.</p>'
-        f'<button class="btn up fill magnet send" type="submit"><span>Send submission</span> {icon("right")}</button>'
+        f'<button class="btn up fill magnet send" type="submit"><span>Send submission</span></button>'
         '<p class="form-msg" role="alert"></p></form>'
         '<div class="done" id="sub-done" hidden tabindex="-1">'
         '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>'
@@ -1425,11 +1448,11 @@ def submit_page():
         f'<p class="more"><button class="btn up" type="button" data-again>Send another track</button><a class="btn up" href="/catalog/">Explore the catalog</a></p></div>'
         f'<noscript><p class="lead">This form needs JavaScript. You can also e-mail your link to <a href="mailto:{L["contact"]}">{L["contact"]}</a>.</p></noscript>')
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-            + section_head("Demo submissions", "Submit",
-                           f"Send your music to {e(L['name'])}. We release {e(GENRE_TXT)}. Fill in the form below: it takes about two minutes.", "page-h", level="h1")
-            + f'<div class="subgrid"><aside class="steps" aria-label="What we need">{steps}'
-            f'<p class="mute">Prefer e-mail? Write to <a href="mailto:{L["contact"]}">{L["contact"]}</a>.</p></aside>'
-            + f'<div>{form}</div></div></section>')
+            + '<div class="subgrid"><div class="subintro">'
+            + section_head("Submit", f"We release {e(GENRE_TXT)}. The form takes about two minutes.", "page-h", level="h1")
+            + '<p><a href="#offer">What you get</a> and <a href="#money">how the money is shared</a></p>'
+            + f'<p>Prefer e-mail? <a href="mailto:{L["contact"]}">{L["contact"]}</a></p></div>'
+            + f'<div>{form}</div></div></section>' + give_html() + money_html())
     graph = [page_ld(path, title, desc, about={"@id": f"{D}/#label"}, breadcrumb=crumbs_ld(crumbs)), LABEL_REF]
     return shell(title, desc, path, main, graph, cur="submit", cta=False)
 
@@ -1455,7 +1478,7 @@ def legal_page():
     table = "".join(f'<div><dt class="up">{k}</dt><dd>{v}</dd></div>' for k, v in rows if v)
     main = (
         f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
-        + section_head("Legal", "Legal notice",
+        + section_head("Legal notice",
                        "Who runs this site, what we do with the details you send us, and what happens to the music you submit.",
                        "page-h", level="h1")
         + f'<dl class="facts reveal">{table}</dl></section>'
