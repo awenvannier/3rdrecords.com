@@ -741,11 +741,6 @@ html{overflow-x:clip}
 .cmp .us{background:rgba(246,161,14,.07);color:var(--white);text-align:right}
 .cmp-note{margin:1.25rem 0 0;color:var(--grey);font-size:.9375rem;line-height:1.55;max-width:46rem}
 .cmp td.us b{color:var(--orange);font-weight:500}
-.noai{margin:clamp(2.5rem,5vw,4rem) auto 0;max-width:84rem;border-radius:20px;background:var(--orange);color:#15110a}
-.noai-in{padding:clamp(2.5rem,5.5vw,4rem) var(--pad);max-width:52rem}
-.noai h2{font:400 clamp(2rem,4vw,3.2rem)/1.05 var(--d);color:#15110a;margin:0 0 1rem}
-.noai p{color:rgba(21,17,10,.82);margin:0;font-size:1.0625rem;line-height:1.6;max-width:54ch}
-.noai .sign{margin-top:1.1rem;font-size:.9375rem;color:rgba(21,17,10,.66)}
 @media (max-width:60rem){.band ul{grid-template-columns:1fr;gap:1.1rem}}
 @media (max-width:60rem){.give,.money{grid-template-columns:1fr}}
 @media (min-width:60rem) and (max-width:75rem){.give{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1111,11 +1106,11 @@ def index():
         + section_head("Artists", e(POOL_TXT), "artists-h")
         + f'<ul class="roster four stagger">{"".join(artist_card(a) for a in ARTISTS[:4])}</ul>'
         + f'<p class="more"><a class="btn up magnet" href="/artists/">All artists</a></p></section>'
-        # la presse, l'engagement sans IA, puis l'appel a envoyer.
+        # la presse, puis l'appel a envoyer.
         # L'offre et le partage de l'argent sont sur /submit/ : ils ne concernent que l'artiste qui propose un morceau.
         + '<section class="sec" id="press" aria-labelledby="press-h">' + section_head("In the press", "", "press-h")
         + news_list(NEWS[:2]) + '<p class="more"><a class="btn up magnet" href="/news/">All press</a></p></section>'
-        + noai_html() + submit_cta()
+        + submit_cta()
     )
     return shell(TITLE, DESC, "/", main, json.loads(jsonld())["@graph"])
 
@@ -1360,8 +1355,7 @@ def money_html():
     calc = '<div class="calc reveal">' + "".join(
         f'<div class="r{c}"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b, c in rows) + '</div>'
     cmp_rows = [("Your share after distribution fees", "30 to 50% elsewhere", "70%"),
-                ("Exclusivity and rights", "often signed away", "yours, always"),
-                ("Visuals", "increasingly AI", "no AI, ever")]
+                ("Exclusivity and rights", "often signed away", "yours, always")]
     table = ('<table class="cmp reveal"><tbody>' + "".join(
         f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td class="us"><b>{e(c)}</b></td></tr>'
         for a, b, c in cmp_rows) + '</tbody></table>')
@@ -1371,14 +1365,6 @@ def money_html():
             + f'<div class="money">{calc}{table}</div>'
             + '<p class="cmp-note">The "elsewhere" column is what we have seen in deals '
               'around us over the last ten years, not a survey.</p></section>')
-
-
-def noai_html():
-    return ('<section class="noai reveal" aria-labelledby="noai-h"><div class="noai-in">'
-            '<h2 id="noai-h">No AI in anything we put out.</h2>'
-            '<p>Every cover and every visual was made by a person. A human listens to your track, '
-            'and a human answers you.</p>'
-            '</div></section>')
 
 
 def submit_cta():
