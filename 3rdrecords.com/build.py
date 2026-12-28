@@ -1297,7 +1297,7 @@ def fan_html():
 
 
 def band_html():
-    rows = [("70%", "of revenue stays yours"),
+    rows = [("70%", "yours after distribution fees"),
             (str(len(RELEASES)), f"release{'s' if len(RELEASES) != 1 else ''} on the label"),
             ("0", "exclusivity, you keep your rights")]
     return ('<section class="band" aria-labelledby="band-h">'
@@ -1421,7 +1421,7 @@ def submit_page():
         '<div class="done" id="sub-done" hidden tabindex="-1">'
         '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>'
         '<h2>Thanks, <span data-name></span>.</h2>'
-        f'<p>Your track is in. If it is a fit for {e(L["name"])}, we will reply by e-mail.</p>'
+        f'<p>Your track is in. We listen to everything and reply to every artist by e-mail within two weeks, even if it is not a fit for {e(L["name"])}.</p>'
         f'<p class="more"><button class="btn up" type="button" data-again>Send another track</button><a class="btn up" href="/catalog/">Explore the catalog</a></p></div>'
         f'<noscript><p class="lead">This form needs JavaScript. You can also e-mail your link to <a href="mailto:{L["contact"]}">{L["contact"]}</a>.</p></noscript>')
     main = (f'<section class="sec page" aria-labelledby="page-h">{crumbs_html(crumbs)}'
