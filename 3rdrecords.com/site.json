@@ -55,6 +55,15 @@
       "image": "/img/liid-800.webp",
       "position": "50% 50%",
       "alt": "Illustration of a mallard duck in a straw hat, holding a flower in its beak, standing in a puddle between cattails.",
+      "film": {
+        "title": "New Year’s Eve with liid.",
+        "text": "31 December, midnight. A guitar, a flower and fireworks over the mountains.",
+        "alt": "Animated film: the liid. duck in a straw hat plays the guitar in a small home studio, a butterfly lands on the flower in its beak, then the view pulls back to fireworks over snowy mountains.",
+        "src": "/img/liid-film.mp4",
+        "poster": "/img/liid-film.webp",
+        "seconds": 15,
+        "date": "2026-12-31"
+      },
       "sameAs": [
         "https://musicbrainz.org/artist/3ea4e8a3-4b60-4fb3-a5ea-03ee4aca0e32",
         "https://www.discogs.com/artist/11357834-Liid",

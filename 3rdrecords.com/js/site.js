@@ -299,6 +299,20 @@
     return f;
   };
   const dock = $('#dock');
+  // film d'artiste : bouton rond sur l'affiche, commandes natives pendant la lecture, retour a l'affiche a la fin
+  $$('[data-film]').forEach(box => {
+    const v = $('video', box), b = $('.film-play', box);
+    const rest = () => { v.controls = false; b.hidden = false; };
+    rest();
+    b.addEventListener('click', () => {
+      if (dock && !dock.hidden) $('[data-undock]', dock).click();
+      v.controls = true;
+      b.hidden = true;
+      v.focus({ preventScroll: true });
+      v.play().catch(() => {});
+    });
+    v.addEventListener('ended', () => { const had = d.activeElement === v; v.load(); rest(); if (had) b.focus({ preventScroll: true }); });
+  });
   d.addEventListener('click', ev => {
     const emb = ev.target.closest('[data-embed]');
     if (emb) { emb.replaceWith(frame(emb.dataset.embed, emb.dataset.title)); return; }

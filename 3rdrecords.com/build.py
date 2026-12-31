@@ -784,6 +784,19 @@ html{overflow-x:clip}
 @media (max-width:60rem){.hero .fan{height:21rem}.hero .tag{letter-spacing:.03em}}
 @media (min-width:48rem){.plays{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}}
 @media (min-width:60rem){.roster.four{grid-template-columns:repeat(4,minmax(0,1fr))}.roster.four h3{font-size:min(3rem,15cqi)}.subintro{position:sticky;top:6rem}}
+/* ---- Film d'artiste, vertical ---- */
+.film{display:grid;gap:1.75rem}
+.film h2{font-size:clamp(2.5rem,6vw,4.75rem);line-height:1.02;text-wrap:balance}
+.film-txt p{margin:1.1rem 0 0;max-width:26em;color:var(--soft);font-size:1.0625rem;line-height:1.6}
+.film-box{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--deep)}
+.film-box video{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;cursor:pointer}
+.film-play[hidden]{display:none}
+.film-play .pp{position:absolute;top:14%;width:5rem;height:5rem;transform:translateY(-50%)}
+.film-play .pp .ico{width:1.9rem;height:1.9rem}
+.film-play:hover .pp{transform:translateY(-50%) scale(1.08)}
+.film-play:focus-visible{outline:3px solid var(--orange);outline-offset:-6px;border-radius:14px}
+@media (min-width:48rem){.film{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center}.film-box{width:min(100%,25rem);justify-self:end}}
 """.strip()
 CSS = "".join(line.strip() for line in CSS.splitlines())
 CSS_HASH = base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
@@ -1209,6 +1222,18 @@ def artists_page():
     return shell(title, desc, path, main, graph, cur="artists")
 
 
+def film_html(a):
+    """Vertical film of an artist. Nothing is downloaded or played before the click; js/site.js swaps the native controls for the round button."""
+    F = a.get("film")
+    if not F:
+        return ""
+    return ('<section class="sec film" id="film" aria-labelledby="film-h">'
+            f'<div class="film-txt"><h2 id="film-h">{e(F["title"])}</h2><p>{e(F["text"])}</p></div>'
+            f'<div class="film-box" data-film><video controls playsinline preload="none" width="720" height="1280" '
+            f'poster="{e(F["poster"])}" src="{e(F["src"])}" aria-label="{e(F["alt"])}"></video>'
+            f'<button class="film-play" type="button" hidden aria-label="Play the film, {F["seconds"]} seconds, with sound"><span class="pp">{icon("play")}</span></button></div></section>')
+
+
 def artist_page(a):
     path = artist_url(a)
     rels = [r for r in RELEASES if a in rel_artists(r)]
@@ -1246,6 +1271,7 @@ def artist_page(a):
         + (f'<p class="meta up">{len(rels)} release{"s" if len(rels) != 1 else ""} on {e(L["name"])}'
            + (f' · {len(press)} press article{"s" if len(press) != 1 else ""}' if press else "") + '</p>' if rels else '<div class="meta"></div>')
         + f'<ul class="listen" aria-label="{e(a["name"])} links">{lis}</ul></div></section>'
+        + film_html(a)
         + (f'<section class="sec" aria-labelledby="rel-h">{section_head("Releases", on_label, "rel-h")}'
            f'<ul class="grid stagger">{"".join(release_card(r) for r in rels)}</ul></section>' if rels else "")
         + (f'<section class="sec" aria-labelledby="press-h">{section_head("Press", "", "press-h")}{news_list(press)}</section>' if press else "")
@@ -1256,6 +1282,10 @@ def artist_page(a):
                     "image": a["image"] if a["image"].startswith("http") else f"{D}{a['image']}", "genre": a.get("genre"),
                     "sameAs": list(dict.fromkeys([a["url"]] + a.get("sameAs", []) + ([f"{D}/portfolio/leadmajor/"] if founder else []))),
                     "album": [{"@id": f"{D}{rel_url(r)}#album"} for r in rels] or None})
+    F = a.get("film")
+    if F:
+        person["subjectOf"] = {"@type": "VideoObject", "name": F["title"], "description": F["alt"], "uploadDate": F["date"],
+                               "thumbnailUrl": f"{D}{F['poster']}", "contentUrl": f"{D}{F['src']}", "duration": f"PT{F['seconds']}S"}
     graph = [page_ld(path, title, desc, "ProfilePage", mainEntity={"@id": a["id"]}, breadcrumb=crumbs_ld(crumbs)),
              person, LABEL_REF] + [album_node(r) for r in rels]
     return shell(title, desc, path, main, graph, cur="artists",
